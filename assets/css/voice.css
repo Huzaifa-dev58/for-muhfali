@@ -1,0 +1,301 @@
+/* voice.css — Section III · playful room of little transmissions */
+
+.scene--voice {
+  background:
+    radial-gradient(140% 100% at 50% 0%, #fdf7ef 0%, #f6ecdd 60%, #f0e2cd 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.6vh, 26px);
+  padding: clamp(52px, 9vh, 84px) 0 max(16px, env(safe-area-inset-bottom));
+}
+
+.voice-overflow {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 82%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 82%, transparent 99%);
+}
+.voice-overflow::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 42px;
+  background: linear-gradient(90deg, transparent, rgba(246, 236, 221, .9));
+  pointer-events: none;
+}
+.voice-cards {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 18px max(6vw, 20px) 26px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.voice-cards::-webkit-scrollbar { display: none; }
+
+.voice-card {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+  width: min(76vw, 320px);
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 1px solid rgba(120, 100, 70, .16);
+  box-shadow: 0 16px 34px -16px rgba(90, 68, 40, .38);
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: transform .35s var(--ease-out), box-shadow .35s;
+}
+.voice-card:active { transform: scale(.985); }
+
+/* the punched-tape header strip */
+.vc-head { position: relative; padding-left: 12px; }
+.vc-head::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 4px; bottom: 4px;
+  width: 4px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: .8;
+}
+.vc-tag {
+  font-size: 10.5px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.vc-title {
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  margin: 2px 0 1px;
+}
+.vc-label {
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+/* accents */
+.vc--crimson { color: var(--crimson); }
+.vc--cobalt  { color: var(--cobalt); }
+.vc--gold    { color: #a67c2e; }
+.vc--moss    { color: #4a6b3a; }
+.vc--crimson .vc-title, .vc--cobalt .vc-title, .vc--gold .vc-title, .vc--moss .vc-title { color: var(--ink); }
+
+.vc-wave {
+  width: 100%;
+  height: 64px;
+  touch-action: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.vc-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vc-play {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: currentColor;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  box-shadow: 0 8px 18px -8px currentColor;
+  transition: transform .25s var(--ease-out);
+}
+.vc-play:active { transform: scale(.9); }
+.vc-play svg { width: 18px; height: 18px; fill: #fff; }
+.vc-play .ico-pause { display: none; }
+.voice-card.is-playing .vc-play .ico-play { display: none; }
+.voice-card.is-playing .vc-play .ico-pause { display: block; }
+.voice-card.is-playing .vc-play { animation: vc-breath 2.2s ease-in-out infinite; }
+@keyframes vc-breath {
+  0%, 100% { box-shadow: 0 8px 18px -8px currentColor, 0 0 0 0 color-mix(in srgb, currentColor 35%, transparent); }
+  50% { box-shadow: 0 8px 18px -8px currentColor, 0 0 0 9px transparent; }
+}
+
+.vc-time {
+  font-family: var(--serif-body);
+  font-size: 13px;
+  letter-spacing: .05em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.vc-speed {
+  font-size: 12px;
+  font-family: var(--serif-body);
+  border: 1px solid rgba(109, 95, 82, .4);
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  min-width: 44px;
+}
+
+/* awaiting card */
+.voice-card.is-awaiting {
+  background:
+    repeating-linear-gradient(-45deg, #faf4e9 0 10px, #f4ecdc 10px 20px);
+  border: 1.5px dashed #cfbfa3;
+  box-shadow: none;
+  min-height: 208px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.voice-card.is-awaiting .vc-await {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.voice-card.is-awaiting .vc-await b {
+  display: block;
+  font-family: var(--hand);
+  font-size: 24px;
+  font-weight: 500;
+  color: #8a7a63;
+  margin-bottom: 2px;
+}
+/* ghost waveform + play silhouette so the slot reads as an audio card */
+.vc-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  opacity: .5;
+}
+.vc-ghost-wave {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  height: 40px;
+}
+.vc-ghost-wave i {
+  width: 4px;
+  border-radius: 2px;
+  background: #b6a789;
+  animation: ghost-bob 1.6s ease-in-out infinite;
+}
+@keyframes ghost-bob {
+  0%, 100% { transform: scaleY(.55); }
+  50% { transform: scaleY(1); }
+}
+.vc-ghost-play {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #b6a789;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.vc-ghost-play::after {
+  content: "";
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent #b6a789;
+  margin-left: 3px;
+}
+.voice-hint {
+  text-align: center;
+  font-style: italic;
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  color: #a2947f;
+}
+
+/* ── satellite cards ────────────────────────────────────── */
+.sat-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 max(5vw, 18px);
+}
+.sat-card {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 230px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #100e17;
+  border: 1px solid rgba(160, 150, 190, .25);
+  box-shadow: 0 18px 40px -18px rgba(30, 20, 60, .55);
+  aspect-ratio: 1 / 1.08;
+}
+.sat-img { position: absolute; inset: 0; }
+.sat-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: .92;
+}
+.sat-id {
+  position: absolute;
+  top: 10px; left: 12px;
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #cfd6ef;
+  text-shadow: 0 1px 6px rgba(0,0,0,.7);
+  z-index: 2;
+}
+.sat-orbit {
+  position: absolute;
+  inset: -22%;
+  border: 1px dashed rgba(150, 165, 230, .35);
+  border-radius: 50%;
+  animation: sat-spin 26s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.sat-orbit::after {
+  content: "";
+  position: absolute;
+  top: 8%; left: 50%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #9fb0ec;
+  box-shadow: 0 0 8px 2px rgba(159, 176, 236, .8);
+}
+@keyframes sat-spin { to { transform: rotate(360deg); } }
+
+.sat-meta {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  padding: 28px 14px 16px;
+  background: linear-gradient(transparent, rgba(8, 7, 14, .9));
+  color: #e7e4f2;
+}
+.sat-meta h4 {
+  font-family: var(--serif-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: .02em;
+}
+.sat-meta p {
+  font-style: italic;
+  font-size: 12.5px;
+  color: #b9b6cd;
+  margin-top: 2px;
+}
+
+/* awaiting satellite */
+.sat-card.is-awaiting .sat-img {
+  background:
+    radial-gradient(1.5px 1.5px at 20% 30%, #aab4dd 99%, transparent),
+    radial-gradient(1.5px 1.5px at 70% 20%, #8e97c4 99%, transparent),
+    radial-gradient(2px 2px at 45% 60%, #c3c9e8 99%, transparent),
+    radial-gradient(1.5px 1.5px at 80% 70%, #99a2cc 99%, transparent),
+    radial-gradient(1.5px 1.5px at 30% 80%, #b6bde0 99%, transparent),
+    radial-gradient(circle at 50% 40%, #1c1930 0%, #100e17 70%);
+}
+.sat-card.is-awaiting .sat-meta h4 { color: #c9c4e4; }

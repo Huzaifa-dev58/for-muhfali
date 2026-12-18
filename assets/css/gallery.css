@@ -1,0 +1,169 @@
+/* gallery.css — Section II · the memory ribbon
+   A plain white room. One continuous chain of small frameless photographs,
+   strung edge-to-edge along a hand-shaped curve with a loop-knot in the
+   middle — like memories threaded on a ribbon. No string is drawn: the
+   photos themselves ARE the line. Tap one and it is held closer. */
+
+.scene--gallery {
+  background: #ffffff;
+}
+
+.strip-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* let vertical page scroll pass through untouched on touch screens */
+  touch-action: pan-y;
+  /* the ribbon can be grabbed and dragged around its loop */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.strip-stage.is-dragging { cursor: grabbing; }
+
+.strip {
+  position: absolute;
+  inset: 0;
+  /* the ribbon dissolves towards both edges — memories fading in and out
+     (a touch wider on the right, where the chapter rail lives) */
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, .6) calc(var(--fade, 64px) * 0.45),
+    #000 var(--fade, 64px),
+    #000 calc(100% - var(--fade-r, var(--fade, 64px))),
+    rgba(0, 0, 0, .6) calc(100% - var(--fade-r, var(--fade, 64px)) * 0.45),
+    transparent 100%);
+  mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, .6) calc(var(--fade, 64px) * 0.45),
+    #000 var(--fade, 64px),
+    #000 calc(100% - var(--fade-r, var(--fade, 64px))),
+    rgba(0, 0, 0, .6) calc(100% - var(--fade-r, var(--fade, 64px)) * 0.45),
+    transparent 100%);
+}
+
+.scene--gallery { --fade: 64px; --fade-r: 84px; }
+@media (min-width: 720px) { .scene--gallery { --fade: 100px; --fade-r: 140px; } }
+/* while a memory is held, show the whole ribbon edge to edge */
+.strip.is-holding {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.strip-hint {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--serif-body);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: #b3a78d;
+  white-space: nowrap;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+.strip-hint.is-gone { opacity: 0; }
+
+/* ── the chain: small frameless snapshots ─────────────────── */
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: none;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tile-img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f6f4ef;
+  /* the reference look: a thin dark hairline, no frame, no radius */
+  border: 1px solid rgba(26, 22, 18, .78);
+  box-shadow: 0 1px 2px rgba(30, 25, 18, .08);
+  transition: box-shadow .4s var(--ease-out);
+}
+
+.tile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transform: scale(1.001); /* keep a hair of overlap so the chain never gaps */
+}
+
+/* the frame being held closer */
+.tile.is-active .tile-img {
+  box-shadow:
+    0 3px 8px rgba(30, 24, 16, .16),
+    0 26px 60px -18px rgba(30, 24, 16, .45);
+}
+.tile.is-active {
+  cursor: zoom-out;
+  z-index: 500;
+}
+.tile:focus-visible .tile-img {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* caption — only revealed while held */
+.tile-cap {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  /* counter-rotate so the caption stays horizontal on sideways frames */
+  transform: translateX(-50%) rotate(var(--counter, 0rad));
+  transform-origin: 50% 0;
+  font-family: var(--serif-body);
+  font-style: italic;
+  font-size: 11.5px;
+  letter-spacing: .05em;
+  color: #7c6c55;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .96);
+  border: 1px solid #e8e1d2;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .35s;
+  pointer-events: none;
+}
+.tile.is-active .tile-cap { opacity: 1; }
+/* tiles whose local "below" points screen-up carry the caption above */
+.tile.cap-up .tile-cap {
+  top: auto;
+  bottom: calc(100% + 12px);
+}
+
+/* ── awaiting state: empty frames on the ribbon ───────────── */
+.tile--empty .tile-img {
+  background:
+    repeating-linear-gradient(-45deg, #fbfaf7 0 10px, #f6f4ee 10px 20px);
+  border: 1px solid rgba(26, 22, 18, .55);
+}
+.tile--empty .tile-img::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -5.5px 0 0 -5.5px;
+  border: 1.5px solid #cfc4ac;
+  border-radius: 50%;
+}

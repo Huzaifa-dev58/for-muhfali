@@ -1,0 +1,310 @@
+/* letter.css — Section IV · warm study, vintage paper, two cassettes */
+
+.scene--letter {
+  background:
+    radial-gradient(120% 90% at 50% -10%, #57422c 0%, #3d2e1d 45%, #2b1f12 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(46px, 7.5vh) 16px 22px;
+}
+
+.letter-room {
+  width: min(1060px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.6vh, 16px);
+}
+
+.letter-head { text-align: center; flex: 0 0 auto; }
+.letter-head .scene-kicker { color: #c8b090; }
+.letter-title {
+  font-family: var(--serif-display);
+  font-weight: 500;
+  font-size: clamp(22px, 4.4vw, 34px);
+  color: #f3e6cd;
+  margin-top: 8px;
+  letter-spacing: .01em;
+}
+.letter-title em {
+  font-style: italic;
+  color: var(--gold);
+  padding: 0 .12em;
+}
+
+/* ── the desk: cassettes flank the paper (stack on phones) ── */
+.letter-desk {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.4vh, 22px);
+  padding-right: 18px;
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  .letter-desk { flex-direction: row; padding-right: 0; }
+  .cassette-slot { width: 280px; }
+}
+
+/* ── the paper ──────────────────────────────────────────── */
+.paper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(620px, 100%);
+  background: linear-gradient(174deg, #f8f1e0 0%, #f3e9d2 70%, #eddfc2 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 24px 60px -18px rgba(12, 8, 3, .65),
+    0 2px 8px rgba(12, 8, 3, .35),
+    inset 0 0 44px rgba(150, 110, 60, .1);
+  transform: rotate(-.4deg);
+  overflow: hidden;
+}
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.16 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+.paper-stain {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.stain-a {
+  top: 8px; right: 7%;
+  width: 92px; height: 92px;
+  background: radial-gradient(closest-side, transparent 58%, rgba(146, 96, 50, .22) 61% 76%, transparent 79%);
+  transform: rotate(14deg);
+  filter: blur(.6px);
+}
+.stain-b {
+  bottom: 4%; left: -20px;
+  width: 130px; height: 96px;
+  background: radial-gradient(60% 70% at 40% 40%, rgba(150, 104, 56, .13), transparent 70%);
+  border-radius: 46% 54% 60% 40% / 50% 44% 56% 50%;
+  filter: blur(1px);
+}
+
+.paper-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(18px, 4vh, 34px) clamp(20px, 6vw, 44px);
+  scrollbar-width: none;
+}
+.paper-body::-webkit-scrollbar { display: none; }
+
+.paper-body p {
+  font-family: var(--hand);
+  font-size: clamp(19px, 2.9vw, 23px);
+  line-height: 1.55;
+  color: #41342a;
+  margin-bottom: .9em;
+}
+.paper-body p:first-child::first-letter {
+  font-size: 1.5em;
+  color: var(--crimson-deep);
+}
+
+/* empty letter state */
+.paper-body.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.paper-empty {
+  text-align: center;
+  width: 100%;
+  color: #9d8a6c;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: .03em;
+}
+.paper-empty b {
+  display: block;
+  font-family: var(--hand);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 26px;
+  color: #8a7355;
+  margin-bottom: 8px;
+}
+/* the waiting lines — a quiet writing zone beneath the message */
+.paper-rulezone {
+  margin: 22px auto 4px;
+  width: min(280px, 78%);
+  height: 96px;
+  background-image: repeating-linear-gradient(
+    to bottom, transparent 0 31px, rgba(139, 116, 82, .3) 31px 32px);
+  border-radius: 2px;
+}
+
+/* ── the cassette players ───────────────────────────────── */
+.cassette-slot { flex: 0 0 auto; display: grid; place-items: center; }
+
+.cassette { user-select: none; width: min(86vw, 290px); }
+
+.cas-body {
+  position: relative;
+  border-radius: 12px;
+  padding: 12px 14px 14px;
+  background: linear-gradient(165deg, #4c463f 0%, #37322b 55%, #4a4339 100%);
+  box-shadow:
+    0 16px 34px -14px rgba(10, 6, 2, .7),
+    inset 0 1px 0 rgba(255, 246, 220, .14);
+}
+.cassette::before, .cassette::after,
+.cas-body::before, .cas-body::after {
+  content: "";
+  position: absolute;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d8cbb2, #6b6155 70%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+}
+.cassette::before { top: 5px; left: 7px; }
+.cassette::after { top: 5px; right: 7px; }
+.cas-body::before { bottom: 5px; left: 7px; }
+.cas-body::after { bottom: 5px; right: 7px; }
+
+/* sticker label */
+.cas-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(120deg, #f4ead2, #eadbb8);
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: inset 0 0 0 1px rgba(120, 90, 40, .25);
+  margin-bottom: 10px;
+}
+.cas-side {
+  font-size: 10px;
+  letter-spacing: .28em;
+  color: var(--crimson-deep);
+  font-weight: 600;
+  line-height: 1;
+}
+.cas-title {
+  font-family: var(--hand);
+  font-size: 19px;
+  color: #4a3a28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cassette.is-awaiting .cas-title { color: #a5906c; font-size: 16px; }
+
+/* window with reels */
+.cas-window {
+  position: relative;
+  height: 74px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #211d18, #171411);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(230, 214, 178, .1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 74px;
+  overflow: hidden;
+}
+.cas-tape {
+  position: absolute;
+  left: 22%; right: 22%;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-1.5px);
+  background: linear-gradient(90deg, #571f18 0%, #3a1511 var(--tape-l, 50%), #241009 var(--tape-l, 50%), #1c0d07 100%);
+  opacity: .9;
+}
+.reel {
+  position: relative;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgba(238, 228, 205, .92) 0 14deg, transparent 14deg 120deg),
+    #832a1f;
+  box-shadow: inset 0 0 0 2px rgba(20, 10, 6, .8);
+}
+.reel::before, .reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgba(238, 228, 205, .92) 0 14deg, transparent 14deg 120deg);
+}
+.reel::after { transform: rotate(60deg); }
+.reel i {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #efe7d4;
+  box-shadow: inset 0 0 0 2px #c9b98f;
+}
+.reel i::before {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: #241f19;
+}
+/* tape spools shrink/grow with progress (set via --spool) */
+.reel--l i { transform: scale(var(--spool-l, 1)); }
+.reel--r i { transform: scale(var(--spool-r, .62)); }
+.cassette.is-playing .reel { animation: cas-spin 1.9s linear infinite; }
+@keyframes cas-spin { to { transform: rotate(360deg); } }
+
+/* controls */
+.cas-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.cas-play {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--crimson);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -6px rgba(160, 34, 32, .8);
+  flex: 0 0 auto;
+  transition: transform .2s;
+}
+.cas-play:active { transform: scale(.9); }
+.cas-play svg { width: 15px; height: 15px; fill: #fff; }
+.cas-play .ico-pause { display: none; }
+.cassette.is-playing .cas-play .ico-play { display: none; }
+.cassette.is-playing .cas-play .ico-pause { display: block; }
+.cassette.is-awaiting .cas-play { background: #7d7466; box-shadow: none; cursor: default; }
+
+.cas-progress {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(243, 230, 205, .18);
+  overflow: hidden;
+}
+.cas-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold), #e8d5a8);
+}
+.cas-time {
+  font-size: 12px;
+  color: #d9c9ab;
+  font-variant-numeric: tabular-nums;
+  min-width: 40px;
+  text-align: right;
+}

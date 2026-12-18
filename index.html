@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060505">
+<title>For Muhfali</title>
+<meta name="description" content="A little universe, made for you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060505'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23d0342c'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23060505'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/intro.css">
+<link rel="stylesheet" href="assets/css/gallery.css">
+<link rel="stylesheet" href="assets/css/voice.css">
+<link rel="stylesheet" href="assets/css/letter.css">
+<link rel="stylesheet" href="assets/css/novel.css">
+<link rel="stylesheet" href="assets/css/finale.css">
+</head>
+<body>
+
+<nav class="rail" id="rail" aria-label="Chapters">
+  <a href="#s1" data-scene="s1"><i>I</i><span class="rail-tip">The Beginning</span></a>
+  <a href="#s2" data-scene="s2"><i>II</i><span class="rail-tip">The Memory Gallery</span></a>
+  <a href="#s3" data-scene="s3"><i>III</i><span class="rail-tip">Voice Messages</span></a>
+  <a href="#s4" data-scene="s4"><i>IV</i><span class="rail-tip">The Birthday Letter</span></a>
+  <a href="#s5" data-scene="s5"><i>V</i><span class="rail-tip">The Novel</span></a>
+  <a href="#s6" data-scene="s6"><i>VI</i><span class="rail-tip">The Final Message</span></a>
+</nav>
+
+<main>
+
+  <!-- ══════════ I · THE GLOWING INTRODUCTION ══════════ -->
+  <section class="scene scene--intro" id="s1" aria-label="The Beginning">
+    <div class="intro-stage" id="introStage">
+      <video class="intro-video" id="introV1" src="media/videos/intro-typing.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture></video>
+      <video class="intro-video intro-video--garden" id="introV2" src="media/videos/intro-garden.mp4" muted playsinline preload="auto" loop disablepictureinpicture></video>
+    </div>
+  </section>
+
+  <!-- ══════════ II · THE MEMORY GALLERY ══════════ -->
+  <section class="scene scene--gallery" id="s2" aria-label="The Memory Gallery">
+    <header class="scene-head">
+      <p class="scene-kicker">II · The Memory Gallery</p>
+    </header>
+    <div class="strip-stage" id="stripStage">
+      <div class="strip" id="strip"></div>
+    </div>
+    <p class="strip-hint" id="stripHint" aria-hidden="true">drag the loop · tap to hold a memory</p>
+  </section>
+
+  <!-- ══════════ III · VOICE MESSAGES ══════════ -->
+  <section class="scene scene--voice" id="s3" aria-label="Voice Messages">
+    <header class="scene-head">
+      <p class="scene-kicker">III · Voice Messages</p>
+    </header>
+    <div class="voice-overflow">
+      <div class="voice-cards" id="voiceCards"></div>
+    </div>
+    <div class="sat-row" id="satRow" aria-label="Special transmissions"></div>
+  </section>
+
+  <!-- ══════════ IV · THE BIRTHDAY LETTER ══════════ -->
+  <section class="scene scene--letter" id="s4" aria-label="The Birthday Letter">
+    <div class="letter-room">
+      <header class="letter-head">
+        <p class="scene-kicker">IV · The Birthday Letter</p>
+        <h2 class="letter-title">Happy Birthday, <em>Muhfali</em></h2>
+      </header>
+      <div class="letter-desk">
+        <div class="cassette-slot" id="cassetteA"></div>
+        <article class="paper" id="letterPaper">
+          <span class="paper-stain stain-a" aria-hidden="true"></span>
+          <span class="paper-stain stain-b" aria-hidden="true"></span>
+          <span class="paper-grain" aria-hidden="true"></span>
+          <div class="paper-body" id="letterBody"></div>
+        </article>
+        <div class="cassette-slot" id="cassetteB"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ V · THE NOVEL ══════════ -->
+  <section class="scene scene--novel" id="s5" aria-label="The Novel">
+    <header class="scene-head scene-head--dark">
+      <p class="scene-kicker">V · The Novel</p>
+    </header>
+
+    <div class="book-cover" id="bookCover">
+      <div class="book-cover-inner">
+        <div class="book-spade"></div>
+        <h3 class="book-cover-title">For Muhfali</h3>
+        <p class="book-cover-note" id="bookCoverNote">the pages of this story are still on their way</p>
+        <button class="btn btn--ghost" id="bookOpen" hidden type="button">Open the book</button>
+      </div>
+    </div>
+
+    <div class="reader" id="reader" hidden>
+      <div class="page-stack">
+        <article class="page page--out" id="pageA" tabindex="0"></article>
+        <article class="page page--under" id="pageB" tabindex="0"></article>
+      </div>
+      <div class="ribbon-rack" id="ribbonRack" aria-label="Bookmarks"></div>
+
+      <footer class="reader-bar">
+        <button class="page-btn" id="prevPage" type="button" aria-label="Previous page">‹</button>
+        <div class="reader-meta">
+          <button class="tool-btn" id="bookmarkBtn" type="button" aria-label="Bookmark this page">bookmark</button>
+          <span class="page-indicator" id="pageIndicator">–</span>
+          <button class="tool-btn" id="drawerBtn" type="button" aria-label="Bookmarks and notes">notes</button>
+        </div>
+        <button class="page-btn" id="nextPage" type="button" aria-label="Next page">›</button>
+      </footer>
+      <div class="reader-progress"><i id="readerProgressBar"></i></div>
+    </div>
+
+    <aside class="drawer" id="bookDrawer" hidden aria-label="Your notes">
+      <div class="drawer-head">
+        <h4>Kept moments</h4>
+        <button class="tool-btn" id="drawerClose" type="button">close</button>
+      </div>
+      <ul class="drawer-list" id="drawerList"></ul>
+    </aside>
+
+    <div class="sel-toolbar" id="selToolbar" hidden>
+      <button class="swatch swatch--gold" data-hl="gold" type="button" aria-label="Highlight gold"></button>
+      <button class="swatch swatch--rose" data-hl="rose" type="button" aria-label="Highlight rose"></button>
+      <button class="swatch swatch--blue" data-hl="blue" type="button" aria-label="Highlight blue"></button>
+      <span class="sel-sep"></span>
+      <button class="sel-act" id="selUnderline" type="button">underline</button>
+      <button class="sel-act" id="selComment" type="button">comment</button>
+      <button class="sel-act sel-act--x" id="selRemove" type="button" aria-label="Remove annotation">✕</button>
+    </div>
+
+    <div class="note-pop" id="notePop" hidden>
+      <textarea id="noteText" rows="3" placeholder="write a little note…"></textarea>
+      <div class="note-pop-actions">
+        <button class="btn btn--tiny" id="noteSave" type="button">keep it</button>
+        <button class="btn btn--tiny btn--ghost" id="noteDelete" type="button">delete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ VI · THE FINAL MESSAGE ══════════ -->
+  <section class="scene scene--finale" id="s6" aria-label="The Final Message">
+    <canvas class="finale-canvas" id="finaleCanvas" aria-hidden="true"></canvas>
+    <div class="finale-inner">
+      <div class="finale-lines" id="finaleLines"></div>
+      <div class="finale-foot" id="finaleFoot" hidden>
+        <p class="finale-sign">for <em>Muhfali</em></p>
+        <div class="finale-actions">
+          <button class="btn btn--ghost" id="finaleReplay" type="button">feel it again</button>
+          <button class="btn btn--ghost" id="finaleTop" type="button">back to the beginning</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
