@@ -19,6 +19,18 @@ export async function initLetter(manifest) {
       .filter(Boolean)
       .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
       .join('');
+
+    /* the paper scrolls — a soft bottom fade whispers "keep reading"
+       whenever more of the letter waits below the fold */
+    const paper = document.getElementById('letterPaper');
+    const syncPaper = () => {
+      const more = body.scrollHeight - body.clientHeight > 6;
+      const atEnd = body.scrollTop >= body.scrollHeight - body.clientHeight - 12;
+      paper.classList.toggle('can-scroll', more && !atEnd);
+    };
+    body.addEventListener('scroll', syncPaper, { passive: true });
+    addEventListener('resize', syncPaper);
+    requestAnimationFrame(syncPaper);
   } else {
     body.classList.add('is-empty');
     body.innerHTML = `

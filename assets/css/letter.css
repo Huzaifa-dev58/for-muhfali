@@ -47,6 +47,9 @@
 @media (min-width: 900px) and (min-height: 640px) {
   .letter-desk { flex-direction: row; padding-right: 0; }
   .cassette-slot { width: 280px; }
+  /* beside the cassettes the paper takes the desk's full height,
+     so the letter scrolls inside the sheet instead of running away */
+  .paper { align-self: stretch; }
 }
 
 /* ── the paper ──────────────────────────────────────────── */
@@ -71,6 +74,22 @@
   pointer-events: none;
   z-index: 1;
 }
+/* more letter below — a soft fade hints that the paper keeps going */
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 66px;
+  background: linear-gradient(to top, #f2e7cc 10%, rgba(242, 231, 204, 0));
+  border-radius: 0 0 3px 3px;
+  opacity: 0;
+  transition: opacity .45s var(--ease-out);
+  pointer-events: none;
+  z-index: 3;
+}
+.paper.can-scroll::after { opacity: 1; }
 .paper-stain {
   position: absolute;
   pointer-events: none;

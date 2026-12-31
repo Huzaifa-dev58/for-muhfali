@@ -500,8 +500,8 @@ export function initGallery(manifest) {
     '<figure class="memory-pop-card">' +
       '<span class="memory-pop-img"><img alt="" decoding="async"></span>' +
       '<figcaption class="memory-pop-cap"></figcaption>' +
-    '</figure>' +
-    '<button class="memory-pop-x" type="button" aria-label="Close preview">✕</button>';
+      '<button class="memory-pop-x" type="button" aria-label="Close preview">✕</button>' +
+    '</figure>';
   wrap.appendChild(pop);
   const popImg = pop.querySelector('.memory-pop-img img');
   const popCap = pop.querySelector('.memory-pop-cap');

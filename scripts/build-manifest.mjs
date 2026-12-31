@@ -21,7 +21,7 @@ function listFiles(dir, exts) {
   const full = join(MEDIA, dir);
   if (!existsSync(full)) return [];
   return readdirSync(full)
-    .filter((f) => !f.startsWith('.') && !f.endsWith('.txt') && exts.includes(extname(f).toLowerCase()))
+    .filter((f) => !f.startsWith('.') && exts.includes(extname(f).toLowerCase()))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .map((f) => join(full, f))
     .filter((p) => statSync(p).isFile());
