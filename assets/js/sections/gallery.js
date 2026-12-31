@@ -29,6 +29,9 @@ export function initGallery(manifest) {
 
   const photos = (manifest.photos || []).slice(0, 80);
   const hasPhotos = photos.length > 0;
+  /* true shape of every photograph (width ÷ height), measured once the
+     files arrive — every frame is cut to fit its own memory */
+  const ratios = photos.map(() => 0.5625);
   /* magnet armed by any real mouse movement (robust on hybrid devices) */
   let magnet = matchMedia('(pointer: fine)').matches;
 
@@ -194,6 +197,12 @@ export function initGallery(manifest) {
 
   function sizeOf(i) {
     const base = P.T * (0.9 + 0.2 * rand(i));
+    if (hasPhotos) {
+      /* portrait prints on the ribbon — each frame takes its own
+         photograph's shape, so nothing gets cropped away */
+      const w = base * 0.86;
+      return { w, h: w / ratios[i % photos.length] };
+    }
     if (rand(i + 911) > 0.87) return { w: base * 1.3, h: base * 0.82 };  /* landscape */
     return { w: base, h: base * (0.92 + 0.14 * rand(i + 57)) };
   }
@@ -473,13 +482,56 @@ export function initGallery(manifest) {
     if (!el) { if (state.active >= 0) setActive(-1); return; }
     const i = +el.dataset.i;
     const tile = tiles[i];
-    setActive(i === state.active ? -1 : i);
+    setActive(i);          /* the tapped memory is held closer */
     if (!prefersReduced && tile) state.ripples.push({ s: wrapS(tile.s + state.scroll), t0: performance.now() });
+    /* …and shown whole — tap the background or Esc to let it go */
+    if (tile && hasPhotos) openPop(photos[tile.i % photos.length], tile.i + 1);
     hint.classList.add('is-gone');
   });
 
+  /* ── the preview: a memory held up to the light ──────────── */
+  const pop = document.createElement('div');
+  pop.className = 'memory-pop';
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-modal', 'true');
+  pop.setAttribute('aria-label', 'Memory preview');
+  pop.hidden = true;
+  pop.innerHTML =
+    '<figure class="memory-pop-card">' +
+      '<span class="memory-pop-img"><img alt="" decoding="async"></span>' +
+      '<figcaption class="memory-pop-cap"></figcaption>' +
+    '</figure>' +
+    '<button class="memory-pop-x" type="button" aria-label="Close preview">✕</button>';
+  wrap.appendChild(pop);
+  const popImg = pop.querySelector('.memory-pop-img img');
+  const popCap = pop.querySelector('.memory-pop-cap');
+  let popTimer = 0;
+
+  function openPop(photo, num) {
+    if (!photo) return;
+    popImg.src = photo.src;
+    popImg.alt = photo.caption || `memory number ${num}`;
+    popCap.textContent = photo.caption || `memory nº ${String(num).padStart(2, '0')}`;
+    clearTimeout(popTimer);
+    pop.hidden = false;
+    /* two frames, so the fade-in transition catches */
+    requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add('on')));
+  }
+
+  function closePop() {
+    pop.classList.remove('on');
+    clearTimeout(popTimer);
+    popTimer = setTimeout(() => { pop.hidden = true; }, 420);
+  }
+
+  pop.addEventListener('click', closePop);
+  /* while a memory is held up, the page behind holds still */
+  pop.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.active >= 0) setActive(-1);
+    if (e.key !== 'Escape') return;
+    if (!pop.hidden) { closePop(); return; }
+    if (state.active >= 0) setActive(-1);
   });
 
   stage.addEventListener('pointermove', (e) => {
@@ -529,7 +581,37 @@ export function initGallery(manifest) {
   }, { threshold: 0.12 });
   io.observe(stage);
 
+  /* ── measure the true shape of every photograph, then re-string the
+       chain so each frame fits its own memory ── */
+  function measurePhotos() {
+    if (!hasPhotos) return;
+    let pending = photos.length;
+    let final = false;            /* every photograph measured */
+    const restring = () => {
+      const held = state.active;
+      buildTiles(true);
+      state.ripples = [];
+      if (state.entered) tiles.forEach((t) => { t.enter = 1; t.op = 1; });
+      if (held >= 0 && held < tiles.length) setActive(held);
+      wake();
+    };
+    photos.forEach((p, i) => {
+      const im = new Image();
+      im.fetchPriority = 'low';   /* the intro film keeps the road clear */
+      im.onload = () => {
+        if (im.naturalWidth && im.naturalHeight) ratios[i] = im.naturalWidth / im.naturalHeight;
+        if (!--pending && !final) { final = true; restring(); }
+      };
+      im.onerror = () => { if (!--pending && !final) { final = true; restring(); } };
+      im.src = p.src;
+    });
+    /* don't keep the ribbon waiting on one slow photo — re-string with
+       whatever has arrived, then once more when every memory is measured */
+    setTimeout(() => { if (!final) restring(); }, 2500);
+  }
+
   /* ══ 5 · boot ═══════════════════════════════════════════════ */
   buildCurve();
   buildTiles(true);
+  measurePhotos();
 }
