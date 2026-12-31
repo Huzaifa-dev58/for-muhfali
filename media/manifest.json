@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T05:41:54.972Z",
+  "generatedAt": "2026-12-31T07:51:25.792Z",
   "photos": [
     {
       "src": "media/photos/photo-01.jpg",
@@ -155,7 +155,18 @@
     }
   ],
   "voices": [],
-  "satellites": [],
+  "satellites": [
+    {
+      "src": "media/satellite/satellite-01.jpg",
+      "title": "",
+      "note": ""
+    },
+    {
+      "src": "media/satellite/satellite-02.jpg",
+      "title": "",
+      "note": ""
+    }
+  ],
   "songs": [],
   "letter": "media/letter/letter.txt",
   "novel": null,
